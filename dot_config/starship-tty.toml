@@ -1,0 +1,159 @@
+"$schema" = "https://starship.rs/config-schema.json"
+
+format = """
+$username\
+$hostname\
+$directory\
+$git_branch\
+$git_status\
+$c\
+$rust\
+$golang\
+$nodejs\
+$php\
+$java\
+$kotlin\
+$haskell\
+$python\
+$typst\
+$lua\
+$conda\
+$time\
+$cmd_duration\
+$line_break\
+$character
+"""
+
+
+[username]
+show_always = true
+style_user = "bold red"
+style_root = "bold red"
+format = "[$user]($style)"
+
+[hostname]
+ssh_only = false
+style = "bold red"
+format = "[@$hostname]($style) "
+
+
+[directory]
+style = "bold cyan"
+format = "[$path]($style) "
+read_only = " [readonly]"
+read_only_style = "red"
+truncation_length = 3
+truncation_symbol = "../"
+
+
+[git_branch]
+symbol = ""
+style = "bold yellow"
+format = "[git:$branch]($style) "
+
+[git_status]
+style = "yellow"
+format = "[$all_status$ahead_behind]($style) "
+
+conflicted = " CONFLICT"
+ahead      = " +ahead"
+behind     = " +behind"
+diverged   = " +diverged"
+untracked  = " ?untracked"
+stashed    = " stashed"
+modified   = " modified"
+staged     = " staged:$count"
+renamed    = " renamed"
+deleted    = " deleted"
+
+[c]
+symbol = ""
+style = "green"
+format = "[C $version]($style) "
+
+[rust]
+symbol = ""
+style = "green"
+format = "[Rust $version]($style) "
+
+[golang]
+symbol = ""
+style = "green"
+format = "[Go $version]($style) "
+
+[nodejs]
+symbol = ""
+style = "green"
+format = "[Node $version]($style) "
+
+[php]
+symbol = ""
+style = "green"
+format = "[PHP $version]($style) "
+
+[java]
+symbol = ""
+style = "green"
+format = "[Java $version]($style) "
+
+[kotlin]
+symbol = ""
+style = "green"
+format = "[Kotlin $version]($style) "
+
+[haskell]
+symbol = ""
+style = "green"
+format = "[Haskell $version]($style) "
+
+[python]
+symbol = ""
+style = "green"
+format = "[Python $version(#$virtualenv)]($style) "
+
+[typst]
+symbol = ""
+style = "green"
+format = "[Typst $version]($style) "
+
+[lua]
+symbol = ""
+style = "green"
+format = "[Lua $version]($style) "
+
+
+[conda]
+style = "cyan"
+format = "[conda:$environment]($style) "
+ignore_base = false
+
+
+[time]
+disabled = false
+time_format = "%R"
+style = "bold magenta"
+format = "[$time]($style) "
+
+
+[cmd_duration]
+show_milliseconds = true
+format = "[in $duration]($style) "
+style = "magenta"
+disabled = false
+show_notifications = true
+min_time_to_notify = 45000
+
+
+[line_break]
+disabled = false
+
+[character]
+disabled = false
+
+success_symbol = "[>](bold green) "
+error_symbol = "[>](bold red) "
+
+vimcmd_symbol = "[<](bold green) "
+vimcmd_replace_one_symbol = "[<](bold magenta) "
+vimcmd_replace_symbol = "[<](bold magenta) "
+vimcmd_visual_symbol = "[<](bold yellow) "

@@ -1,7 +1,7 @@
 # === EXPORTS ===
 
 # General environment
-export TERM=xterm-256color
+# export TERM=xterm-256color
 export MANPAGER='nvim +Man!'
 export RUST_BACKTRACE=1
 
@@ -20,11 +20,8 @@ export GOPATH="$HOME/go"
 export GOBIN="$GOPATH/bin"
 export PATH="/usr/local/go/bin:$GOBIN:$PATH"
 
-# Haskell/GHCup
-[ -f "$HOME/.ghcup/env" ] && source "$HOME/.ghcup/env"
-
 # Zig
-export PATH="/opt/zig-0.15.2:$PATH"
+export PATH="/opt/zig-0.16.0:$PATH"
 
 # Android
 export ANDROID_HOME="$HOME/Android/Sdk"
@@ -60,6 +57,10 @@ export VISUAL='nvim'
 export SUDO_EDITOR='nvim'
 
 # === PROMPT ===
+if [[ "$TERM" == "linux" ]]; then
+    export STARSHIP_CONFIG="$HOME/.config/starship-tty.toml"
+fi
+
 eval "$(starship init zsh)"
 
 # === SSH AGENT ===

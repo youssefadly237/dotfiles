@@ -10,6 +10,7 @@ local -A _completions=(
   fnm      "fnm completions --shell zsh"
   bat      "bat --completion zsh"
   chezmoi  "chezmoi completion zsh"
+  mise     "mise completions zsh"
   # oven-sh/bun/issues/10897
   bun      "bun completions"
 )

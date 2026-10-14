@@ -1,0 +1,7 @@
+# pptx is just a fancy zip file
+cp presentation.pptx presentation.zip
+unzip presentation.zip -d extracted_ppt
+cd extracted_ppt/ppt/media
+
+# for text check catdoc later
+

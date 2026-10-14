@@ -1,33 +1,83 @@
 ### Poppler ###
 
-# pdftotext
+## pdftotext
 pdftotext -layout file.pdf output.txt
 
-# pdfimages
-#   -f -> first page
-#   -l -> last page
-#   -p -> include page number in filename
-pdfimages -all -p file.pdf dir/prefix
-pdfimages -all -p -f 10 -l 20 file.pdf dir/prefix
+## pdfimages
+#   -f    -> first page
+#   -l    -> last page
+#   -p    -> include page number in filename
+#   -all  -> save in native formats (jpg, jp2, png, tiff...), no re-encoding
+#   -png  -> convert everything to PNG (more predictable; use if -all gives odd formats)
 
 # list images
 pdfimages -list file.pdf
 
+# extract all images
+pdfimages -all -p file.pdf dir/prefix
+
+# extract from a page range
+pdfimages -all -p -f 10 -l 20 file.pdf dir/prefix
+
+# force PNG output
+pdfimages -png -p file.pdf dir/prefix
+
+## pdftoppm (convert PDF pages into images)
+#   -png         -> output PNG format
+#   -r           -> resolution in DPI (default 150, use 300 for high quality)
+#   -f / -l      -> first / last page
+#   -sep         -> separator between name and page number (default '-')
+#   -singlefile  -> write only the first page, no digits in the filename
+#   -o           -> ONLY odd pages
+#   -e           -> ONLY even pages
+#   -cropbox     -> respect the PDF's crop box instead of the full media box
+#   -opw <pass>  -> owner password (encrypted files)
+#   -upw <pass>  -> user password (encrypted files)
+
+# entire file
+pdftoppm -png input.pdf output_prefix
+
+# range at high quality
+pdftoppm -png -r 300 -f 3 -l 5 input.pdf output_prefix
+
+# single page (e.g., page 5), clean filename
+pdftoppm -png -f 5 -l 5 -singlefile input.pdf output_name
+
+
+### qpdf ###
+
+# extract a page range (pages 1-10)
+qpdf input.pdf --pages . 1-10 -- output.pdf
+
+# extract non-sequential pages (1, 3, 5)
+qpdf input.pdf --pages . 1,3,5 -- output.pdf
+
 
 ### pdftk ###
 
-# concatenate all PDF files
+## concatenate
+# all PDFs in the directory
 pdftk *.pdf cat output all.pdf
 
-# concatenate specific PDF files
+# specific files
 pdftk 1.pdf 2.pdf 3.pdf cat output 123.pdf
 
-# concatenate specific pages
+## pick pages
+# pages 2-3 of one file
+pdftk file.pdf cat 2-3 output pages_2_3.pdf
+
 # pages 1-5 of first.pdf + page 3 of second.pdf
 pdftk A=first.pdf B=second.pdf cat A1-5 B3 output new.pdf
 
-# dump PDF metadata
+## metadata
+# dump
 pdftk file.pdf dump_data_utf8 output metadata.txt
 
-# update PDF metadata
+# update
 pdftk file.pdf update_info_utf8 metadata.txt output output.pdf
+
+## bookmark format
+# BookmarkBegin
+# BookmarkTitle: Bookmark
+# BookmarkLevel: 1
+# BookmarkPageNumber: 1
