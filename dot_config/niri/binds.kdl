@@ -35,6 +35,9 @@ binds {
   Super+T hotkey-overlay-title="Read Clipboard" {
     spawn-sh "~/.scripts/read_clipboard.bash"
   }
+  Super+Shift+T hotkey-overlay-title="Cancel Read Clipboard" {
+    spawn-sh "spd-say -C"
+  }
   // wallpaper
   Mod+Shift+W hotkey-overlay-title="Random Wallpaper" {
     spawn-sh "~/.scripts/rnd-wallpaper.bash"
