@@ -42,7 +42,6 @@ return {
         telescope = {
           enabled = true,
         },
-        mason = true,
         which_key = true,
       },
       custom_highlights = {
@@ -55,6 +54,9 @@ return {
     if not ok then
       vim.notify("Failed to set catppuccin colorscheme, using default", vim.log.levels.ERROR)
       vim.cmd.colorscheme("default")
+    end
+    if vim.env.TERM == "linux" then
+      vim.o.termguicolors = false
     end
   end,
 }

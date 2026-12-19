@@ -4,17 +4,15 @@ local map = vim.keymap.set
 map("n", "<C-s>", ":set spell!<CR>", { desc = "Toggle spell check", silent = true })
 map("i", "<C-s>", "<C-O>:set spell!<CR>", { desc = "Toggle spell check", silent = true })
 
--- Spell navigation
-map("n", "z=", "z=", { desc = "Suggest spelling corrections" })
-map("n", "zg", "zg", { desc = "Mark word as correct" })
-map("n", "zw", "zw", { desc = "Mark word as incorrect" })
-
 -- LSP mappings
 map("n", "<leader>ca", vim.lsp.buf.code_action, { desc = "LSP Code Action", silent = true })
 
 -- Basic file operations
 map("n", "<leader>w", ":w<CR>", { desc = "Save" })
 map("n", "<leader>q", ":q<CR>", { desc = "Quit" })
+
+-- something
+map("n", "<leader>ch", ":noh<CR>", { desc = "Clear search highlight", silent = true })
 
 -- Diagnostic panel
 map("n", "<leader>dp", "<cmd>Telescope diagnostics<CR>", { desc = "Open Diagnostics Panel" })
@@ -91,7 +89,7 @@ map("n", "<C-Down>", ":resize -2<CR>", { desc = "Decrease window height", silent
 map("n", "<C-Left>", ":vertical resize -2<CR>", { desc = "Decrease window width", silent = true })
 map("n", "<C-Right>", ":vertical resize +2<CR>", { desc = "Increase window width", silent = true })
 
--- Multi cursor
+-- Multi cursor (Neovim's built-in multicursor; <C-l> is remapped to window nav)
 map("n", "<leader>cl", function()
   local ns = vim.api.nvim_get_namespaces()["nvim.multicursor"]
   if ns then
@@ -100,5 +98,5 @@ map("n", "<leader>cl", function()
 end, { desc = "Clear multicursors" })
 
 -- Mouse
-vim.keymap.set({ "n", "v", "i" }, "<X1Mouse>", "<C-o>", { noremap = true, silent = true })
-vim.keymap.set({ "n", "v", "i" }, "<X2Mouse>", "<C-i>", { noremap = true, silent = true })
+vim.keymap.set({ "n", "v" }, "<X1Mouse>", "<C-o>", { noremap = true, silent = true })
+vim.keymap.set({ "n", "v" }, "<X2Mouse>", "<C-i>", { noremap = true, silent = true })

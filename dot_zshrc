@@ -21,7 +21,7 @@ export GOBIN="$GOPATH/bin"
 export PATH="/usr/local/go/bin:$GOBIN:$PATH"
 
 # Zig
-export PATH="/opt/zig-0.16.0:$PATH"
+export PATH="/opt/zig-0.17.1:$PATH"
 
 # Android
 export ANDROID_HOME="$HOME/Android/Sdk"
@@ -39,14 +39,14 @@ export PATH="$HOME/development/flutter/bin:$PATH"
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
 
+# Lean
+source "$HOME/.elan/env"
+
 # Development tools
 export PATH="$HOME/Apps/android-studio/bin:$PATH"
 export PATH="$HOME/.spicetify:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
-export PATH="$HOME/Apps/typst-x86_64-unknown-linux-musl:$PATH"
-export PATH="/opt/nvim-linux-x86_64/bin:$PATH"
 export PATH="$HOME/.opencode/bin:$PATH"
-export MASONBIN="$HOME/.local/share/nvim/mason/bin"
 
 # mise
 eval "$(mise activate zsh)"
@@ -122,16 +122,19 @@ alias ls='ls --color=auto'
 alias ll='ls -alF'
 alias la='ls -A'
 alias l='ls -CF'
+alias help=run-help
 alias grep='grep --color=auto'
 alias fgrep='fgrep --color=auto'
 alias egrep='egrep --color=auto'
 alias nivm='nvim'
+alias perk='prek'
 alias beep='taskbeep'
 alias c='clear'
 alias vmon='krfb-virtualmonitor --name PhoneDisplay --resolution 2460x1080 --password 123 --port 5900'
 alias getidf='source $HOME/development/esp-idf/export.sh'
 alias rs-esp='bash $HOME/export-esp.sh'
-alias oc='opencode2'
+alias oc='opencode'
+alias mmdc='merman-cli'
 
 # Arduino
 alias a-monitor='arduino-cli monitor -p /dev/ttyUSB0 --config 115200 -b esp32:esp32:node32s'

@@ -26,9 +26,9 @@ vim.o.backup = false
 vim.o.writebackup = false
 vim.o.swapfile = false
 vim.o.undofile = true
+vim.opt.undodir = vim.fn.stdpath("data") .. "/undo"
 
 -- UI improvements
-vim.o.termguicolors = true
 vim.o.scrolloff = 8
 vim.o.sidescrolloff = 8
 vim.o.wrap = false

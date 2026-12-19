@@ -25,54 +25,35 @@ return {
             to_stdin = true,
           }),
         },
-        {
-          method = null_ls.methods.CODE_ACTION,
-          filetypes = { "python" },
-          generator = null_ls.generator({
-            command = "ruff",
-            args = { "check", "--fix", "--stdin-filename", "$FILENAME", "-" },
-            to_stdin = true,
-          }),
-        },
 
         -- Lua
         formatting.stylua,
 
-        -- JavaScript/TypeScript
-        formatting.prettier,
+        -- JavaScript / TypeScript / Vue / Svelte / Astro / HTML / CSS ...
+        require("none-ls.formatting.oxfmt"),
+        -- oxfmt filetypes the none-ls-extras builtin does not cover yet
+        {
+          method = null_ls.methods.FORMATTING,
+          filetypes = { "markdown", "json", "jsonc", "yaml", "graphql" },
+          generator = null_ls.formatter({
+            command = "oxfmt",
+            args = { "--stdin-filepath", "$FILENAME" },
+            to_stdin = true,
+          }),
+        },
+        require("none-ls.diagnostics.oxlint"),
 
         -- Markdown
-        require("none-ls.diagnostics.eslint_d").with({
-          condition = function(utils)
-            return utils.root_has_file({ ".eslintrc", ".eslintrc.js", ".eslintrc.json" })
-          end,
-        }),
-        formatting.prettier.with({
-          filetypes = { "markdown", "md" },
-          extra_args = { "--prose-wrap", "always", "--print-width", "80" },
-        }),
         diagnostics.markdownlint,
 
-        -- sql
-        formatting.sql_formatter.with({
-          extra_args = { "--language", "postgresql" },
-        }),
+        -- SQL (sqlfluff CLI with the Rust core via the [rs] extra)
+        formatting.sqlfluff,
+        diagnostics.sqlfluff,
 
-        -- Bash
+        -- Shell
         formatting.shfmt.with({
+          filetypes = { "sh", "bash", "zsh", "bats" },
           extra_args = { "-i", "4" },
-        }),
-
-        -- POSIX shell
-        formatting.shfmt.with({
-          filetypes = { "sh" },
-          extra_args = { "-i", "4", "-ln", "posix" },
-        }),
-
-        -- Zsh
-        formatting.shfmt.with({
-          filetypes = { "zsh" },
-          extra_args = { "-i", "4", "-ln", "zsh" },
         }),
 
         -- TOML

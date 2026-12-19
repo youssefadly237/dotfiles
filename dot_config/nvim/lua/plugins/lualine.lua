@@ -14,21 +14,23 @@ return {
       return (" %s/%s"):format(parent, name)
     end
 
+    local node_versions = {}
+
     local function node_version()
       local pkg = vim.fn.findfile("package.json", ".;")
       if pkg == "" then
         return ""
       end
-      local handle = io.popen("node -v 2>/dev/null")
-      if not handle then
-        return ""
+      local root = vim.fs.dirname(vim.fs.normalize(pkg))
+      if node_versions[root] == nil then
+        local handle = io.popen("node -v 2>/dev/null")
+        local ver = handle and handle:read("*l")
+        if handle then
+          handle:close()
+        end
+        node_versions[root] = ver and (" %s"):format(ver) or ""
       end
-      local ver = handle:read("*l")
-      handle:close()
-      if ver then
-        return (" %s"):format(ver)
-      end
-      return ""
+      return node_versions[root]
     end
 
     local function word_count()

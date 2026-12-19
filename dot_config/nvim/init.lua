@@ -1,4 +1,7 @@
 require("core.options")
+require("core.diagnostics")
 require("core.lazy-setup")
 require("core.keymap")
 require("custom.ai-chars").setup()
+require("custom.imging")
+require("custom.neomutt-pager")
