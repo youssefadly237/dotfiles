@@ -1,10 +1,13 @@
+local group = vim.api.nvim_create_augroup("TreesitterConfig", { clear = true })
+
 local function add_parser(name, src, filetypes)
   local install_info = src
   if type(src) == "string" then
-    install_info = { url = src, branch = "main", queries = "queries" }
+    install_info = { url = src, queries = "queries" }
   end
 
   vim.api.nvim_create_autocmd("User", {
+    group = group,
     pattern = "TSUpdate",
     callback = function()
       require("nvim-treesitter.parsers")[name] = { install_info = install_info }
@@ -26,7 +29,35 @@ return {
     -- unsupported parsers
     add_parser("muttrc", "https://github.com/neomutt/tree-sitter-muttrc")
 
+    -- ensure the parsers this config uses are present (async, no-op if installed)
+    require("nvim-treesitter").install({
+      "bash",
+      "c",
+      "cpp",
+      "css",
+      "html",
+      "javascript",
+      "json",
+      "kotlin",
+      "latex",
+      "lua",
+      "markdown",
+      "markdown_inline",
+      "muttrc",
+      "python",
+      "rust",
+      "sql",
+      "toml",
+      "tsx",
+      "typescript",
+      "typst",
+      "vim",
+      "vimdoc",
+      "yaml",
+    })
+
     vim.api.nvim_create_autocmd("FileType", {
+      group = group,
       callback = function(args)
         local lang = vim.treesitter.language.get_lang(args.match)
 
@@ -38,7 +69,7 @@ return {
           return
         end
 
-        vim.treesitter.start(args.buf, lang)
+        pcall(vim.treesitter.start, args.buf, lang)
       end,
     })
   end,
